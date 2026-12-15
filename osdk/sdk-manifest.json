@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yukkuri-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYukkuri",
+  "ontologySha256": "af5ca2fa7bb4cafdc7c8b5f0f1d9e6975a80d26341248336c4a2a893ce0c2df4",
+  "ontologyMetadataSha256": "44fe0e801f599e6cdb40cb6acdd8400f621c4dfdde0b71175c65c37ff895e294",
+  "sdkTreeSha256": "4856106bccf40a3c8cdf6bd8aca7f9f54c1e3f99bb2fbf9acbeab743a9543778",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8cb1fe69da66befe4fbe120c21cd7d56e5dadd9a64677f447c20dcbd6c19bed1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0efcf59af0c3b785983724abde75fca74a8f3740c5be7b913ad84e573cd81017"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d2be288fa654b5b3bf9785785418285de3ec40c8adf3673e060e246829b5283a"
+    },
+    {
+      "path": "sdk/ontology/actions/createYukkuriProject.ts",
+      "sha256": "22a94e5605c177c9bfa983cf6ae2a7e5de19011ab50473f3f5bd3fdbbb80c66e"
+    },
+    {
+      "path": "sdk/ontology/actions/generateYukkuriScript.ts",
+      "sha256": "0f6ebab728cb1f9190fce98f388197d33a87014f6f808cfa5dc10a23eba59993"
+    },
+    {
+      "path": "sdk/ontology/actions/publishYukkuriVideo.ts",
+      "sha256": "96dd0c2c406d0462c0e2d86c38d8e72caed1855acb02f05b7048ec12830b3b6f"
+    },
+    {
+      "path": "sdk/ontology/actions/renderYukkuriVideo.ts",
+      "sha256": "6c8ddcd6d1c31c5295ab0475292c85883b9bf977615e2a9f2b173303daa6525d"
+    },
+    {
+      "path": "sdk/ontology/actions/reviewYukkuriVideo.ts",
+      "sha256": "5222c468a888f6e1bb42212481bd1e48f71761eef3f42ca4170ff1bc94661625"
+    },
+    {
+      "path": "sdk/ontology/actions/synthesizeYukkuriVoice.ts",
+      "sha256": "afbddd92caba9e234f8c1cbbe370c25650d10e87dfc823cf34828f6de9d40ecd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b3081b22baf455cbeb95c2606c663604268653feac3840de58467cf6b8d5c5af"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f58b5dd4438574128158e2a8efbf568d8f9e0a54b64d492d5992c807127618a3"
+    },
+    {
+      "path": "sdk/ontology/objects/YukkuriProject.ts",
+      "sha256": "6a636449ef95762cc87415560b4252b00c16721dff00030c88f10d24b841a24d"
+    },
+    {
+      "path": "sdk/ontology/objects/YukkuriRenderedVideo.ts",
+      "sha256": "c4514db46835998cc9fdbc91a6c612c1d78e9bb1bb044d81f36388929cf1644b"
+    },
+    {
+      "path": "sdk/ontology/objects/YukkuriReviewRecord.ts",
+      "sha256": "cc1dfec8819f6912b2a2708f49a4d950855aebac8f9884724208bfa4e5ef2aa1"
+    },
+    {
+      "path": "sdk/ontology/objects/YukkuriScript.ts",
+      "sha256": "a3af877c0c53a3cd6b5f570e92bcb5bbc4fbfd90031969bc90ebbcc96c4c5c2a"
+    },
+    {
+      "path": "sdk/ontology/objects/YukkuriVisualAsset.ts",
+      "sha256": "9a12a0f44ef8dbfdf5d07704370d6f978c896a40d60bbb5d18efd285cf67f36c"
+    },
+    {
+      "path": "sdk/ontology/objects/YukkuriVoiceTrack.ts",
+      "sha256": "3e21119a824d4491ae68a027a5049d89c31d9fc9db246dd27f62496ce69ebbe6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
