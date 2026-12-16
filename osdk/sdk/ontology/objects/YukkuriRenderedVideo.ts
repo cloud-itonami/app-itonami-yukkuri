@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YukkuriProject } from './YukkuriProject.js';
-import type { YukkuriReviewRecord } from './YukkuriReviewRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +17,45 @@ import type {
 
 export namespace YukkuriRenderedVideo {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'format'
+    | 'fileSizeBytes'
     | 'governanceStatus'
-    | 'projectId'
+    | 'ontologyVerificationState'
+    | 'outputFormat'
+    | 'published'
     | 'renderedAt'
-    | 'resolutionHeight'
-    | 'resolutionWidth'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'youtubeUrl';
+    | 'validationDigest';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<YukkuriProject>;
-    readonly reviewRecords: YukkuriReviewRecord.ObjectSet;
+    readonly parentProject: $SingleLinkAccessor<YukkuriProject>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -65,9 +77,9 @@ export namespace YukkuriRenderedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'Format'
+     *   display name: 'FileSizeBytes'
      */
-    readonly format: $PropType['string'] | undefined;
+    readonly fileSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +89,21 @@ export namespace YukkuriRenderedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'ProjectId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly projectId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutputFormat'
+     */
+    readonly outputFormat: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Published'
+     */
+    readonly published: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +113,9 @@ export namespace YukkuriRenderedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionHeight'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolutionHeight: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ResolutionWidth'
-     */
-    readonly resolutionWidth: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +128,6 @@ export namespace YukkuriRenderedVideo {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YoutubeUrl'
-     */
-    readonly youtubeUrl: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +158,7 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
     strictProps: YukkuriRenderedVideo.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YukkuriRenderedVideo';
-    description: 'The final rendered mp4/webm output of a commentary video project.';
+    description: 'The final headless-rendered mp4/webm output of the pipeline.';
     displayName: 'Yukkuri Rendered Video';
     icon: {
       type: 'blueprint';
@@ -155,14 +167,13 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<YukkuriProject, false>;
-      reviewRecords: $ObjectMetadata.Link<YukkuriReviewRecord, true>;
+      parentProject: $ObjectMetadata.Link<YukkuriProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +182,21 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +218,9 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Format'
+       *   display name: 'FileSizeBytes'
        */
-      format: $PropertyDef<'string', 'nullable', 'single'>;
+      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,9 +230,21 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProjectId'
+       *   display name: 'OntologyVerificationState'
        */
-      projectId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputFormat'
+       */
+      outputFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Published'
+       */
+      published: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +254,9 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionHeight'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ResolutionWidth'
-       */
-      resolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +269,6 @@ export interface YukkuriRenderedVideo extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YoutubeUrl'
-       */
-      youtubeUrl: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.YukkuriRenderedVideo';
     status: 'ACTIVE';

@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yukkuri")
   (:iri-base "https://itonami.cloud/ns/yukkuri-commentary-video#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yukkuri-commentary-video/YukkuriProject
     (:extends [:kotoba/Resource])
-    (:implements [:yukkuri-commentary-video/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yukkuri-commentary-video/entityId)
-    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/topic :yukkuri-commentary-video/status :yukkuri-commentary-video/isPublished])
-    (:invariant "A project must have at least one approved script before rendering can begin.")
-    (:meaning "governs the state transitions of a commentary video from topic to publication"))
+    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/topic :yukkuri-commentary-video/status :yukkuri-commentary-video/statusLabel])
+    (:invariant "A project must transition through draft → scripting → synthesizing → rendering → published in strict order; no backward transitions are perm")
+    (:meaning "governance"))
 
   (class :yukkuri-commentary-video/YukkuriScript
     (:extends [:kotoba/Resource])
-    (:implements [:yukkuri-commentary-video/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yukkuri-commentary-video/entityId)
-    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/projectId :yukkuri-commentary-video/dialogueLines :yukkuri-commentary-video/language :yukkuri-commentary-video/generatedAt :yukkuri-commentary-video/isApproved])
-    (:invariant "Every script must contain alternating L/R lines with valid character references.")
-    (:meaning "ensures dialogue structure and character consistency in generated scripts"))
+    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/sceneCount :yukkuri-commentary-video/dialogueLines :yukkuri-commentary-video/generatedAt :yukkuri-commentary-video/reviewApproved])
+    (:invariant "egressPermitted must be false by default; only a governance-approved actor may set it true, enabling external publishing actions.")
+    (:meaning "security"))
 
   (class :yukkuri-commentary-video/YukkuriVoiceTrack
     (:extends [:kotoba/Resource])
-    (:implements [:yukkuri-commentary-video/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yukkuri-commentary-video/entityId)
-    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/characterName :yukkuri-commentary-video/voiceModel :yukkuri-commentary-video/durationSeconds :yukkuri-commentary-video/synthesizedAt :yukkuri-commentary-video/isActive])
-    (:invariant "Total voice track duration must not exceed the rendered video duration by more than 5 seconds.")
-    (:meaning "maintains timing alignment between voice tracks and visual assets"))
+    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/characterName :yukkuri-commentary-video/durationSeconds :yukkuri-commentary-video/sampleRateHz :yukkuri-commentary-video/synthesizedAt])
+    (:invariant "No action targeting a downstream artifact may execute unless the validationDigest on the parent project matches the expected SHA-256 of the")
+    (:meaning "admission"))
 
   (class :yukkuri-commentary-video/YukkuriVisualAsset
     (:extends [:kotoba/Resource])
-    (:implements [:yukkuri-commentary-video/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yukkuri-commentary-video/entityId)
-    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/assetType :yukkuri-commentary-video/ipfsCid :yukkuri-commentary-video/fileSizeBytes :yukkuri-commentary-video/generatedAt :yukkuri-commentary-video/isApproved])
-    (:invariant "Every visual asset must have a valid IPFS CID and a recorded generation timestamp.")
-    (:meaning "tracks IPFS CID and generation lineage for all visual and audio assets"))
+    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/assetType :yukkuri-commentary-video/ipfsCid :yukkuri-commentary-video/resolutionWidth :yukkuri-commentary-video/resolutionHeight :yukkuri-commentary-video/generatedAt])
+    (:invariant "Each pipeline stage (script, voice, visual, render, review) must be attributed to a distinct actor DID; no single DID may hold more than one")
+    (:meaning "identity"))
 
   (class :yukkuri-commentary-video/YukkuriRenderedVideo
     (:extends [:kotoba/Resource])
-    (:implements [:yukkuri-commentary-video/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yukkuri-commentary-video/entityId)
-    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/projectId :yukkuri-commentary-video/format :yukkuri-commentary-video/resolutionWidth :yukkuri-commentary-video/resolutionHeight :yukkuri-commentary-video/renderedAt :yukkuri-commentary-video/youtubeUrl])
-    (:invariant "A project cannot transition to published status unless at least one review record has isApproved set to true.")
-    (:meaning "enforces that no video is published without a passing review record"))
+    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/outputFormat :yukkuri-commentary-video/durationSeconds :yukkuri-commentary-video/fileSizeBytes :yukkuri-commentary-video/renderedAt :yukkuri-commentary-video/published])
+    (:invariant "Every YukkuriVisualAsset must carry a non-null ipfsCid that resolves to immutable content; mutable references are rejected at creation.")
+    (:meaning "provenance"))
 
   (class :yukkuri-commentary-video/YukkuriReviewRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yukkuri-commentary-video/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yukkuri-commentary-video/entityId)
-    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/reviewerDid :yukkuri-commentary-video/score :yukkuri-commentary-video/feedback :yukkuri-commentary-video/reviewedAt :yukkuri-commentary-video/isApproved])
+    (:required [:yukkuri-commentary-video/entityId :yukkuri-commentary-video/reviewerDid :yukkuri-commentary-video/approved :yukkuri-commentary-video/reviewedAt :yukkuri-commentary-video/notes])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A review or critique record for a rendered video or script."))
+    (:meaning "An audit or review record attached to any pipeline artifact for governance and quality control."))
 
   (relation :yukkuri-commentary-video/projectHasScript
     (:from :yukkuri-commentary-video/YukkuriProject)
@@ -68,8 +76,8 @@
     (:to :yukkuri-commentary-video/YukkuriVoiceTrack)
     (:foreign-key :yukkuri-commentary-video/entityId))
 
-  (relation :yukkuri-commentary-video/projectHasVisualAsset
-    (:from :yukkuri-commentary-video/YukkuriProject)
+  (relation :yukkuri-commentary-video/scriptHasVisualAsset
+    (:from :yukkuri-commentary-video/YukkuriScript)
     (:to :yukkuri-commentary-video/YukkuriVisualAsset)
     (:foreign-key :yukkuri-commentary-video/entityId))
 
@@ -78,45 +86,57 @@
     (:to :yukkuri-commentary-video/YukkuriRenderedVideo)
     (:foreign-key :yukkuri-commentary-video/entityId))
 
-  (relation :yukkuri-commentary-video/renderedVideoHasReview
-    (:from :yukkuri-commentary-video/YukkuriRenderedVideo)
+  (relation :yukkuri-commentary-video/artifactHasReviewRecord
+    (:from :yukkuri-commentary-video/YukkuriProject)
     (:to :yukkuri-commentary-video/YukkuriReviewRecord)
     (:foreign-key :yukkuri-commentary-video/entityId))
+
+  (cross-relation :yukkuri-commentary-video/yukkuriCommentaryVideoToRepositoryAnchor
+    (:from :yukkuri-commentary-video/YukkuriProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yukkuri-commentary-video/repositoryAnchorId))
+
+  (cross-relation :yukkuri-commentary-video/yukkuriCommentaryVideoToCanonicalParent
+    (:from :yukkuri-commentary-video/YukkuriProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yukkuri-commentary-video/canonicalTargetId))
 
   (action :yukkuri-commentary-video/create-yukkuri-project
     (:target :yukkuri-commentary-video/YukkuriProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initialize a new commentary video project from a given topic."))
+    (:meaning "Initialize a new commentary video project from a given topic string."))
 
   (action :yukkuri-commentary-video/generate-yukkuri-script
     (:target :yukkuri-commentary-video/YukkuriScript)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invoke the LLM to produce an L/R dialogue script for the project."))
+    (:meaning "Invoke the LLM pipeline to produce an L/R dialogue script for the project."))
 
   (action :yukkuri-commentary-video/synthesize-yukkuri-voice
     (:target :yukkuri-commentary-video/YukkuriVoiceTrack)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run TTS synthesis for a character voice track based on the script."))
+    (:meaning "Run TTS synthesis for a character's dialogue lines in the script."))
 
   (action :yukkuri-commentary-video/render-yukkuri-video
     (:target :yukkuri-commentary-video/YukkuriRenderedVideo)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger headless rendering to produce the final mp4/webm output."))
+    (:meaning "Execute headless rendering combining script, voice, and visual assets into final video."))
 
   (action :yukkuri-commentary-video/review-yukkuri-video
     (:target :yukkuri-commentary-video/YukkuriReviewRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a review critique for a rendered video with score and feedback."))
+    (:meaning "Create a governance review record for a rendered video artifact."))
 
   (action :yukkuri-commentary-video/publish-yukkuri-video
-    (:target :yukkuri-commentary-video/YukkuriProject)
+    (:target :yukkuri-commentary-video/YukkuriRenderedVideo)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark the project as published and upload the rendered video to YouTube."))
+    (:meaning "Upload the rendered video to YouTube and mark it as published."))
 
 )

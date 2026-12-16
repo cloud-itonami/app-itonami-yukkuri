@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-yukkuri
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.yukkuricommentaryvideo.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-yukkuri")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 14384)
+    (:md/sha256 "3e3e605a2576afe79277ae5fe7cfbf639db46800ab9f9c047574b191991518a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4317)
+    (:md/sha256 "ab8467d5967e5e33e71eac23055533748648b09c06f269e7a4914a2644473cd7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 10840)
+    (:md/sha256 "198dab4b9093a6d48a9fc5cda01cdfa96aa22165906fcb99366e152ae7d3856d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "lg-clj/README.md")
+    (:md/role :readme)
+    (:md/bytes 6097)
+    (:md/sha256 "d099b49a614ac18833d88241d3d8a9456aa74e0a9ccecb7eff1135603dd46061"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "lg/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5177)
+    (:md/sha256 "887f34eebb621459f6e5bd9f208ca4e74412c9dd7e5bd3c7f80fa22c0a83c2b0"))
+
+)

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewYukkuriVideo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approved: {
+      displayName: 'Approved';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,28 +47,34 @@ export namespace reviewYukkuriVideo {
       nullable: false;
       type: 'string';
     };
-    feedback: {
-      displayName: 'Feedback';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    notes: {
+      displayName: 'Notes';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewedAt: {
       displayName: 'ReviewedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     reviewerDid: {
@@ -64,12 +82,6 @@ export namespace reviewYukkuriVideo {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    score: {
-      displayName: 'Score';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,13 @@ export namespace reviewYukkuriVideo {
   };
 
   /**
-   * Record a review critique for a rendered video with score and feedback.
+   * Create a governance review record for a rendered video artifact.
    */
   export interface Params {
+    readonly approved: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +113,17 @@ export namespace reviewYukkuriVideo {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly feedback: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly reviewerDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly score: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace reviewYukkuriVideo {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a review critique for a rendered video with score and feedback.
+     * Create a governance review record for a rendered video artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewYukkuriVideo.Params,
@@ -132,29 +148,31 @@ export namespace reviewYukkuriVideo {
 }
 
 /**
- * Record a review critique for a rendered video with score and feedback.
+ * Create a governance review record for a rendered video artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} approved
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} feedback
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [notes]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewedAt
  * @param {ActionParam.PrimitiveType<"string">} reviewerDid
- * @param {ActionParam.PrimitiveType<"double">} score
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reviewYukkuriVideo extends ActionDefinition<reviewYukkuriVideo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewYukkuriVideo';
-    description: 'Record a review critique for a rendered video with score and feedback.';
+    description: 'Create a governance review record for a rendered video artifact.';
     displayName: 'Review Yukkuri Video';
     modifiedEntities: {
       YukkuriReviewRecord: {

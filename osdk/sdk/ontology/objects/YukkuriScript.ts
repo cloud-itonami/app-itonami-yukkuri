@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YukkuriProject } from './YukkuriProject.js';
 import type { YukkuriVoiceTrack } from './YukkuriVoiceTrack.js';
+import type { YukkuriVisualAsset } from './YukkuriVisualAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,7 @@ import type {
 
 export namespace YukkuriScript {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dialogueLines'
     | 'egressPermitted'
@@ -25,18 +27,26 @@ export namespace YukkuriScript {
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'language'
-    | 'projectId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewApproved'
+    | 'sceneCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<YukkuriProject>;
+    readonly parentProject: $SingleLinkAccessor<YukkuriProject>;
+    readonly visualAssets: YukkuriVisualAsset.ObjectSet;
     readonly voiceTracks: YukkuriVoiceTrack.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +92,27 @@ export namespace YukkuriScript {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectId'
+     *   display name: 'ReviewApproved'
      */
-    readonly projectId: $PropType['string'] | undefined;
+    readonly reviewApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SceneCount'
+     */
+    readonly sceneCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +155,7 @@ export interface YukkuriScript extends $ObjectTypeDefinition {
     strictProps: YukkuriScript.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YukkuriScript';
-    description: 'The L/R dialogue script generated for a Yukkuri commentary video.';
+    description: 'The L/R dialogue script generated from a project topic, containing character lines and scene markers.';
     displayName: 'Yukkuri Script';
     icon: {
       type: 'blueprint';
@@ -148,19 +164,26 @@ export interface YukkuriScript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<YukkuriProject, false>;
+      parentProject: $ObjectMetadata.Link<YukkuriProject, false>;
+      visualAssets: $ObjectMetadata.Link<YukkuriVisualAsset, true>;
       voiceTracks: $ObjectMetadata.Link<YukkuriVoiceTrack, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +229,27 @@ export interface YukkuriScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'RepositoryAnchorId'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectId'
+       *   display name: 'ReviewApproved'
        */
-      projectId: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SceneCount'
+       */
+      sceneCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

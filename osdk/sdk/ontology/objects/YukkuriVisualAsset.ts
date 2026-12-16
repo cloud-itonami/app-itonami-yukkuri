@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YukkuriProject } from './YukkuriProject.js';
+import type { YukkuriScript } from './YukkuriScript.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,23 @@ import type {
 export namespace YukkuriVisualAsset {
   export type PropertyKeys =
     | 'assetType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fileSizeBytes'
     | 'generatedAt'
     | 'governanceStatus'
     | 'ipfsCid'
-    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionHeight'
+    | 'resolutionWidth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<YukkuriProject>;
+    readonly parentScript: $SingleLinkAccessor<YukkuriScript>;
   }
 
   export interface Props {
@@ -41,6 +44,12 @@ export namespace YukkuriVisualAsset {
      *   display name: 'AssetType'
      */
     readonly assetType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +77,6 @@ export namespace YukkuriVisualAsset {
     /**
      *   property status: active
      *
-     *   display name: 'FileSizeBytes'
-     */
-    readonly fileSizeBytes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GeneratedAt'
      */
     readonly generatedAt: $PropType['timestamp'] | undefined;
@@ -92,9 +95,27 @@ export namespace YukkuriVisualAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionHeight'
+     */
+    readonly resolutionHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionWidth'
+     */
+    readonly resolutionWidth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface YukkuriVisualAsset extends $ObjectTypeDefinition {
     strictProps: YukkuriVisualAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YukkuriVisualAsset';
-    description: 'A generated image, SFX, or background asset used in the video.';
+    description: 'A generated image, background, or effect asset used in the video composition.';
     displayName: 'Yukkuri Visual Asset';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface YukkuriVisualAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<YukkuriProject, false>;
+      parentScript: $ObjectMetadata.Link<YukkuriScript, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +185,12 @@ export interface YukkuriVisualAsset extends $ObjectTypeDefinition {
        *   display name: 'AssetType'
        */
       assetType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +218,6 @@ export interface YukkuriVisualAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileSizeBytes'
-       */
-      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GeneratedAt'
        */
       generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -215,9 +236,27 @@ export interface YukkuriVisualAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionHeight'
+       */
+      resolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionWidth'
+       */
+      resolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateYukkuriScript {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,7 +50,7 @@ export namespace generateYukkuriScript {
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -53,23 +59,29 @@ export namespace generateYukkuriScript {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewApproved: {
+      displayName: 'ReviewApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    language: {
-      displayName: 'Language';
+    sceneCount: {
+      displayName: 'SceneCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    projectId: {
-      displayName: 'ProjectId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace generateYukkuriScript {
   };
 
   /**
-   * Invoke the LLM to produce an L/R dialogue script for the project.
+   * Invoke the LLM pipeline to produce an L/R dialogue script for the project.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly dialogueLines: ActionParam.PrimitiveType<'integer'>;
@@ -99,15 +113,17 @@ export namespace generateYukkuriScript {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly language: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly projectId: ActionParam.PrimitiveType<'string'>;
+    readonly reviewApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly sceneCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace generateYukkuriScript {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke the LLM to produce an L/R dialogue script for the project.
+     * Invoke the LLM pipeline to produce an L/R dialogue script for the project.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateYukkuriScript.Params,
@@ -132,29 +148,31 @@ export namespace generateYukkuriScript {
 }
 
 /**
- * Invoke the LLM to produce an L/R dialogue script for the project.
+ * Invoke the LLM pipeline to produce an L/R dialogue script for the project.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} dialogueLines
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} language
- * @param {ActionParam.PrimitiveType<"string">} projectId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reviewApproved]
+ * @param {ActionParam.PrimitiveType<"integer">} sceneCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateYukkuriScript extends ActionDefinition<generateYukkuriScript.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateYukkuriScript';
-    description: 'Invoke the LLM to produce an L/R dialogue script for the project.';
+    description: 'Invoke the LLM pipeline to produce an L/R dialogue script for the project.';
     displayName: 'Generate Yukkuri Script';
     modifiedEntities: {
       YukkuriScript: {
