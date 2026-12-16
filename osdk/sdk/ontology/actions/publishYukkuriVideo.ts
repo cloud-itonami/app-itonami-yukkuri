@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishYukkuriVideo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationSeconds: {
+      displayName: 'DurationSeconds';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,28 +47,46 @@ export namespace publishYukkuriVideo {
       nullable: false;
       type: 'string';
     };
+    fileSizeBytes: {
+      displayName: 'FileSizeBytes';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    outputFormat: {
+      displayName: 'OutputFormat';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    topic: {
-      displayName: 'Topic';
+    published: {
+      displayName: 'Published';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    renderedAt: {
+      displayName: 'RenderedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,10 +104,14 @@ export namespace publishYukkuriVideo {
   };
 
   /**
-   * Mark the project as published and upload the rendered video to YouTube.
+   * Upload the rendered video to YouTube and mark it as published.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationSeconds: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -85,13 +119,19 @@ export namespace publishYukkuriVideo {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fileSizeBytes: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly outputFormat: ActionParam.PrimitiveType<'string'>;
 
-    readonly topic: ActionParam.PrimitiveType<'string'>;
+    readonly published?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly renderedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +141,7 @@ export namespace publishYukkuriVideo {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark the project as published and upload the rendered video to YouTube.
+     * Upload the rendered video to YouTube and mark it as published.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishYukkuriVideo.Params,
@@ -116,30 +156,35 @@ export namespace publishYukkuriVideo {
 }
 
 /**
- * Mark the project as published and upload the rendered video to YouTube.
+ * Upload the rendered video to YouTube and mark it as published.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} durationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} fileSizeBytes
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} topic
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outputFormat
+ * @param {ActionParam.PrimitiveType<"boolean">} [published]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [renderedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishYukkuriVideo extends ActionDefinition<publishYukkuriVideo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishYukkuriVideo';
-    description: 'Mark the project as published and upload the rendered video to YouTube.';
+    description: 'Upload the rendered video to YouTube and mark it as published.';
     displayName: 'Publish Yukkuri Video';
     modifiedEntities: {
-      YukkuriProject: {
+      YukkuriRenderedVideo: {
         created: true;
         modified: false;
       };

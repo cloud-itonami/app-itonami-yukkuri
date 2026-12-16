@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yukkuri under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objYukkuriProject = defineObject({
   apiName: "YukkuriProject",
   displayName: "Yukkuri Project",
   pluralDisplayName: "Yukkuri Projects",
-  description: "A single commentary-video project representing one topic-to-video lifecycle.",
+  description: "Top-level container representing one commentary video from topic intake through final render.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,11 +136,14 @@ export const objYukkuriProject = defineObject({
     entityId: str(),
     topic: str(),
     status: str(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,21 +153,23 @@ export const objYukkuriScript = defineObject({
   apiName: "YukkuriScript",
   displayName: "Yukkuri Script",
   pluralDisplayName: "Yukkuri Scripts",
-  description: "The L/R dialogue script generated for a Yukkuri commentary video.",
+  description: "The L/R dialogue script generated from a project topic, containing character lines and scene markers.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    projectId: str(),
+    sceneCount: int(),
     dialogueLines: int(),
-    language: str(),
     generatedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,21 +179,23 @@ export const objYukkuriVoiceTrack = defineObject({
   apiName: "YukkuriVoiceTrack",
   displayName: "Yukkuri Voice Track",
   pluralDisplayName: "Yukkuri Voice Tracks",
-  description: "A synthesized TTS voice track for one character in the script.",
+  description: "Synthesized TTS audio track for one or more characters in the script.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     characterName: str(),
-    voiceModel: str(),
     durationSeconds: dbl(),
+    sampleRateHz: int(),
     synthesizedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,7 +205,7 @@ export const objYukkuriVisualAsset = defineObject({
   apiName: "YukkuriVisualAsset",
   displayName: "Yukkuri Visual Asset",
   pluralDisplayName: "Yukkuri Visual Assets",
-  description: "A generated image, SFX, or background asset used in the video.",
+  description: "A generated image, background, or effect asset used in the video composition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -162,13 +213,16 @@ export const objYukkuriVisualAsset = defineObject({
     entityId: str(),
     assetType: str(),
     ipfsCid: str(),
-    fileSizeBytes: int(),
+    resolutionWidth: int(),
+    resolutionHeight: int(),
     generatedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,22 +232,24 @@ export const objYukkuriRenderedVideo = defineObject({
   apiName: "YukkuriRenderedVideo",
   displayName: "Yukkuri Rendered Video",
   pluralDisplayName: "Yukkuri Rendered Videos",
-  description: "The final rendered mp4/webm output of a commentary video project.",
+  description: "The final headless-rendered mp4/webm output of the pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    projectId: str(),
-    format: str(),
-    resolutionWidth: int(),
-    resolutionHeight: int(),
+    outputFormat: str(),
+    durationSeconds: dbl(),
+    fileSizeBytes: int(),
     renderedAt: ts(),
-    youtubeUrl: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    published: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,21 +259,23 @@ export const objYukkuriReviewRecord = defineObject({
   apiName: "YukkuriReviewRecord",
   displayName: "Yukkuri Review Record",
   pluralDisplayName: "Yukkuri Review Records",
-  description: "A review or critique record for a rendered video or script.",
+  description: "An audit or review record attached to any pipeline artifact for governance and quality control.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     reviewerDid: str(),
-    score: dbl(),
-    feedback: str(),
+    approved: bool(),
     reviewedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    notes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -237,9 +295,9 @@ export const linkProjectHasScript = defineLink({
   toMany: {
     object: objYukkuriScript,
     metadata: {
-      apiName: "project",
-      displayName: "project",
-      pluralDisplayName: "project",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
@@ -260,19 +318,19 @@ export const linkScriptHasVoiceTrack = defineLink({
   toMany: {
     object: objYukkuriVoiceTrack,
     metadata: {
-      apiName: "script",
-      displayName: "script",
-      pluralDisplayName: "script",
+      apiName: "parentScript",
+      displayName: "parentScript",
+      pluralDisplayName: "parentScript",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectHasVisualAsset = defineLink({
-  apiName: "projectHasVisualAsset",
+export const linkScriptHasVisualAsset = defineLink({
+  apiName: "scriptHasVisualAsset",
   one: {
-    object: objYukkuriProject,
+    object: objYukkuriScript,
     metadata: {
       apiName: "visualAssets",
       displayName: "visualAssets",
@@ -283,9 +341,9 @@ export const linkProjectHasVisualAsset = defineLink({
   toMany: {
     object: objYukkuriVisualAsset,
     metadata: {
-      apiName: "project",
-      displayName: "project",
-      pluralDisplayName: "project",
+      apiName: "parentScript",
+      displayName: "parentScript",
+      pluralDisplayName: "parentScript",
       visibility: "NORMAL",
     },
   },
@@ -306,19 +364,19 @@ export const linkProjectHasRenderedVideo = defineLink({
   toMany: {
     object: objYukkuriRenderedVideo,
     metadata: {
-      apiName: "project",
-      displayName: "project",
-      pluralDisplayName: "project",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRenderedVideoHasReview = defineLink({
-  apiName: "renderedVideoHasReview",
+export const linkArtifactHasReviewRecord = defineLink({
+  apiName: "artifactHasReviewRecord",
   one: {
-    object: objYukkuriRenderedVideo,
+    object: objYukkuriProject,
     metadata: {
       apiName: "reviewRecords",
       displayName: "reviewRecords",
@@ -329,26 +387,72 @@ export const linkRenderedVideoHasReview = defineLink({
   toMany: {
     object: objYukkuriReviewRecord,
     metadata: {
-      apiName: "renderedVideo",
-      displayName: "renderedVideo",
-      pluralDisplayName: "renderedVideo",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yukkuriCommentaryVideoToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yukkuriCommentaryVideoGovernedRecords",
+      displayName: "yukkuriCommentaryVideoGovernedRecords",
+      pluralDisplayName: "yukkuriCommentaryVideoGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYukkuriProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yukkuriCommentaryVideoToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yukkuriCommentaryVideoDomainItems",
+      displayName: "yukkuriCommentaryVideoDomainItems",
+      pluralDisplayName: "yukkuriCommentaryVideoDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYukkuriProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateYukkuriProject = defineCreateObjectAction({
   objectType: objYukkuriProject,
   apiName: "create-yukkuri-project",
   displayName: "Create Yukkuri Project",
-  description: "Initialize a new commentary video project from a given topic.",
+  description: "Initialize a new commentary video project from a given topic string.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     topic: reqStr(),
     status: reqStr(),
-    isPublished: reqBool(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,13 +465,13 @@ export const actionGenerateYukkuriScript = defineCreateObjectAction({
   objectType: objYukkuriScript,
   apiName: "generate-yukkuri-script",
   displayName: "Generate Yukkuri Script",
-  description: "Invoke the LLM to produce an L/R dialogue script for the project.",
+  description: "Invoke the LLM pipeline to produce an L/R dialogue script for the project.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    projectId: reqStr(),
+    sceneCount: reqInt(),
     dialogueLines: reqInt(),
-    language: reqStr(),
+    generatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,13 +484,13 @@ export const actionSynthesizeYukkuriVoice = defineCreateObjectAction({
   objectType: objYukkuriVoiceTrack,
   apiName: "synthesize-yukkuri-voice",
   displayName: "Synthesize Yukkuri Voice",
-  description: "Run TTS synthesis for a character voice track based on the script.",
+  description: "Run TTS synthesis for a character's dialogue lines in the script.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     characterName: reqStr(),
-    voiceModel: reqStr(),
     durationSeconds: reqDbl(),
+    sampleRateHz: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +503,13 @@ export const actionRenderYukkuriVideo = defineCreateObjectAction({
   objectType: objYukkuriRenderedVideo,
   apiName: "render-yukkuri-video",
   displayName: "Render Yukkuri Video",
-  description: "Trigger headless rendering to produce the final mp4/webm output.",
+  description: "Execute headless rendering combining script, voice, and visual assets into final video.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    projectId: reqStr(),
-    format: reqStr(),
-    resolutionWidth: reqInt(),
+    outputFormat: reqStr(),
+    durationSeconds: reqDbl(),
+    fileSizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +522,13 @@ export const actionReviewYukkuriVideo = defineCreateObjectAction({
   objectType: objYukkuriReviewRecord,
   apiName: "review-yukkuri-video",
   displayName: "Review Yukkuri Video",
-  description: "Record a review critique for a rendered video with score and feedback.",
+  description: "Create a governance review record for a rendered video artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     reviewerDid: reqStr(),
-    score: reqDbl(),
-    feedback: reqStr(),
+    approved: reqBool(),
+    reviewedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -434,16 +538,16 @@ export const actionReviewYukkuriVideo = defineCreateObjectAction({
 });
 
 export const actionPublishYukkuriVideo = defineCreateObjectAction({
-  objectType: objYukkuriProject,
+  objectType: objYukkuriRenderedVideo,
   apiName: "publish-yukkuri-video",
   displayName: "Publish Yukkuri Video",
-  description: "Mark the project as published and upload the rendered video to YouTube.",
+  description: "Upload the rendered video to YouTube and mark it as published.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    topic: reqStr(),
-    status: reqStr(),
-    isPublished: reqBool(),
+    outputFormat: reqStr(),
+    durationSeconds: reqDbl(),
+    fileSizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

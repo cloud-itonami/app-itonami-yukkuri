@@ -17,6 +17,7 @@ import type {
 
 export namespace YukkuriVoiceTrack {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'characterName'
     | 'createdAt'
     | 'durationSeconds'
@@ -24,17 +25,24 @@ export namespace YukkuriVoiceTrack {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sampleRateHz'
     | 'synthesizedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'voiceModel';
+    | 'validationDigest';
 
   export interface Links {
-    readonly script: $SingleLinkAccessor<YukkuriScript>;
+    readonly parentScript: $SingleLinkAccessor<YukkuriScript>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +88,21 @@ export namespace YukkuriVoiceTrack {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SampleRateHz'
+     */
+    readonly sampleRateHz: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace YukkuriVoiceTrack {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoiceModel'
-     */
-    readonly voiceModel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface YukkuriVoiceTrack extends $ObjectTypeDefinition {
     strictProps: YukkuriVoiceTrack.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YukkuriVoiceTrack';
-    description: 'A synthesized TTS voice track for one character in the script.';
+    description: 'Synthesized TTS audio track for one or more characters in the script.';
     displayName: 'Yukkuri Voice Track';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface YukkuriVoiceTrack extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      script: $ObjectMetadata.Link<YukkuriScript, false>;
+      parentScript: $ObjectMetadata.Link<YukkuriScript, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +223,21 @@ export interface YukkuriVoiceTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SampleRateHz'
+       */
+      sampleRateHz: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface YukkuriVoiceTrack extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoiceModel'
-       */
-      voiceModel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.YukkuriVoiceTrack';
     status: 'ACTIVE';

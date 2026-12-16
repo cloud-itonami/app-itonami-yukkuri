@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.yukkuricommentaryvideo" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiYukkuri" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Yukkuri Commentary Video Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Yukkuri commentary-video generation pipeline: topics, scripts, voice synthesis, visual assets, BGM, rendered videos, and review cycles." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the end-to-end pipeline that turns a single topic into a Yukkuri-style commentary video through scripted dialogue, synthesized voice, visual assets, and rendered output." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "yukkuriCommentaryVideoToRepositoryAnchor",
+    "fromObject": "YukkuriProject",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "yukkuriCommentaryVideoToCanonicalParent",
+    "fromObject": "YukkuriProject",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/yukkuri-commentary-video-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -46,7 +68,7 @@ export const ACTION_BINDINGS = {
     "primaryKey": "entityId"
   },
   "publish-yukkuri-video": {
-    "objectType": "YukkuriProject",
+    "objectType": "YukkuriRenderedVideo",
     "primaryKey": "entityId"
   }
 } as const;

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace synthesizeYukkuriVoice {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     characterName: {
       displayName: 'CharacterName';
       multiplicity: false;
@@ -53,11 +59,23 @@ export namespace synthesizeYukkuriVoice {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sampleRateHz: {
+      displayName: 'SampleRateHz';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     synthesizedAt: {
       displayName: 'SynthesizedAt';
@@ -77,18 +95,14 @@ export namespace synthesizeYukkuriVoice {
       nullable: false;
       type: 'string';
     };
-    voiceModel: {
-      displayName: 'VoiceModel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Run TTS synthesis for a character voice track based on the script.
+   * Run TTS synthesis for a character's dialogue lines in the script.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly characterName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -103,21 +117,23 @@ export namespace synthesizeYukkuriVoice {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sampleRateHz: ActionParam.PrimitiveType<'integer'>;
 
     readonly synthesizedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly voiceModel: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run TTS synthesis for a character voice track based on the script.
+     * Run TTS synthesis for a character's dialogue lines in the script.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: synthesizeYukkuriVoice.Params,
@@ -132,12 +148,13 @@ export namespace synthesizeYukkuriVoice {
 }
 
 /**
- * Run TTS synthesis for a character voice track based on the script.
+ * Run TTS synthesis for a character's dialogue lines in the script.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} characterName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} durationSeconds
@@ -145,16 +162,17 @@ export namespace synthesizeYukkuriVoice {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} sampleRateHz
  * @param {ActionParam.PrimitiveType<"timestamp">} [synthesizedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} voiceModel
  */
 export interface synthesizeYukkuriVoice extends ActionDefinition<synthesizeYukkuriVoice.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'synthesizeYukkuriVoice';
-    description: 'Run TTS synthesis for a character voice track based on the script.';
+    description: "Run TTS synthesis for a character's dialogue lines in the script.";
     displayName: 'Synthesize Yukkuri Voice';
     modifiedEntities: {
       YukkuriVoiceTrack: {

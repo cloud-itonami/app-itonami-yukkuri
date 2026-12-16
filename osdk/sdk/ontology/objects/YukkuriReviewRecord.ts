@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YukkuriRenderedVideo } from './YukkuriRenderedVideo.js';
+import type { YukkuriProject } from './YukkuriProject.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,38 @@ import type {
 
 export namespace YukkuriReviewRecord {
   export type PropertyKeys =
+    | 'approved'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feedback'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'notes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewedAt'
     | 'reviewerDid'
-    | 'score'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly renderedVideo: $SingleLinkAccessor<YukkuriRenderedVideo>;
+    readonly parentProject: $SingleLinkAccessor<YukkuriProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Approved'
+     */
+    readonly approved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,21 +76,27 @@ export namespace YukkuriReviewRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Feedback'
-     */
-    readonly feedback: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'Notes'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly notes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,12 +109,6 @@ export namespace YukkuriReviewRecord {
      *   display name: 'ReviewerDid'
      */
     readonly reviewerDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Score'
-     */
-    readonly score: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface YukkuriReviewRecord extends $ObjectTypeDefinition {
     strictProps: YukkuriReviewRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YukkuriReviewRecord';
-    description: 'A review or critique record for a rendered video or script.';
+    description: 'An audit or review record attached to any pipeline artifact for governance and quality control.';
     displayName: 'Yukkuri Review Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface YukkuriReviewRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderedVideo: $ObjectMetadata.Link<YukkuriRenderedVideo, false>;
+      parentProject: $ObjectMetadata.Link<YukkuriProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Approved'
+       */
+      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +211,27 @@ export interface YukkuriReviewRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Feedback'
-       */
-      feedback: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'Notes'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,12 +244,6 @@ export interface YukkuriReviewRecord extends $ObjectTypeDefinition {
        *   display name: 'ReviewerDid'
        */
       reviewerDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Score'
-       */
-      score: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
